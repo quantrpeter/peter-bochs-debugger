@@ -1,0 +1,118 @@
+<xml>
+	<os>
+		<name>Peter operating system</name>
+		<uptime>2010/4/22 12:13:45</uptime>
+		<notes><![CDATA[
+		function matchwo(a,b)
+{
+if (a < b && a < 0) then
+  {
+  return 1;
+  }
+else
+  {
+  return 0;
+  }
+}
+]]>
+		</notes>
+	</os>
+	<kernel>
+		<name>SL</name>
+		<version>1</version>
+		<address>0x10000</address>
+		<modules>
+			<module>
+				<name>interrupt engine</name>
+				<address>0x12345678</address>
+			</module>
+			<module>
+				<name>keyboard engine</name>
+				<address>0xabcdef12</address>
+			</module>
+		</modules>
+		<interrupts>
+			<interrupt>
+				<no>0</no>
+				<address>0x2345</address>
+				<tssNo>3</tssNo>
+			</interrupt>
+			<interrupt>
+				<no>1</no>
+				<address>0x2112345</address>
+				<tssNo>0x12</tssNo>
+			</interrupt>			
+		</interrupts>
+		<memoryAllocator>
+			<region>
+				<address>0x100</address>
+				<length>0x200</length>
+			</region>
+			<region>
+				<address>0x300</address>
+				<length>0x400</length>
+			</region>
+			<allocatedRegion>
+				<region>
+					<address>0x100</address>
+					<length>0x200</length>
+					<virtualAddress>0x200</virtualAddress>
+					<process>program1.elf</process>
+				</region>
+				<region>
+					<address>0xabc</address>
+					<length>0x210</length>
+					<virtualAddress>0x2af</virtualAddress>
+					<process>program2.elf</process>
+				</region>
+			</allocatedRegion>
+		</memoryAllocator>
+	</kernel>
+	<libraries>
+		<library>
+			<name>libc.so</name>
+			<status>loaded</status>
+		</library>
+		<library>
+			<name>libnet.so</name>
+			<status>unloaded</status>
+		</library>		
+	</libraries>
+	<processes>
+		<process>
+			<PID>1</PID>
+			<name>test.elf</name>
+			<tssNo>12</tssNo>
+			<mmap>
+				<memory>
+					<type>physical</type>
+					<length>0x200</length>
+					<address>0x100</address>
+				</memory>
+			</mmap>
+			<backlink>2</backlink>
+			<status>running</status>
+			<cmdline>XXX</cmdline>
+		</process>
+		<process>
+			<PID>2</PID>
+			<name>test2.elf</name>
+			<tssNo>34</tssNo>
+			<mmap>
+				<memory>
+					<type>physical</type>
+					<length>0x200</length>
+					<address>0x100</address>
+				</memory>
+				<memory>
+					<type>virtual</type>
+					<length>0x222</length>
+					<address>0x3333</address>
+				</memory>
+			</mmap>
+			<backlink>2</backlink>
+			<status>running</status>
+			<cmdline>XXX</cmdline>
+		</process>		
+	</processes>
+</xml>
